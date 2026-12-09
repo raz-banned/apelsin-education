@@ -11,7 +11,7 @@
  * exam: true          — карточка получит метку «Экзамен» и не считается отдельным языком
  * levelsLabel: {...}  — своя подпись вместо «Уровни» (например «Целевой балл»)
  */
-const LANGUAGES = [
+export const LANGUAGES = [
   {
     id: "english",
     flag: "img/flags/gb.svg",
