@@ -3,7 +3,7 @@
  * ru — русский, kk — казахский. Пункты можно добавлять, удалять и менять местами.
  * icon — одна из иконок: users, chat, target, calendar, chart, swap
  */
-const CONTENT = {
+export const CONTENT = {
   why: [
     {
       icon: "users",

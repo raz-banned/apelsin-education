@@ -1,198 +1,47 @@
-/* Переводы интерфейса сайта: ru — русский, kk — казахский */
-const TRANSLATIONS = {
-  ru: {
-    "nav.languages": "Языки",
-    "nav.formats": "Форматы",
-    "nav.how": "Как проходит обучение",
-    "nav.signup": "Записаться",
-    "nav.about": "О школе",
-    "nav.faq": "Вопросы",
+/*
+ * Язык сайта: текущий язык, перевод по ключу и подписка на смену языка.
+ * Модуль ничего не знает о блоках страницы: блоки сами подписываются через onLangChange.
+ */
+import { TRANSLATIONS } from "./data/translations.js";
+import { store } from "./lib/storage.js";
 
-    "about.title": "О школе",
-    "about.text": "Apelsin Education — языковая школа, где учат не ради оценок, а чтобы вы свободно говорили.",
-    "about.text2": "Мы преподаём английский и китайский, готовим к IELTS и постоянно добавляем новые языки. Занятия проходят в нашем учебном центре и онлайн — для детей и взрослых.",
-    "about.f1n": "до 8",
-    "about.f1": "учеников в группе",
-    "about.f2n": "60 мин",
-    "about.f2": "длится один урок",
-    "about.f3n": "7+",
-    "about.f3": "лет — возраст учеников",
-    "about.f4n": "A1–C1",
-    "about.f4": "все уровни: от нуля до свободного",
+let currentLang = store.get("siteLang") || "ru";
+const listeners = [];
 
-    "why.title": "Почему Apelsin Education",
-    "why.subtitle": "Учим так, чтобы вы заговорили — и не бросили через месяц",
-    "pains.title": "Знакомо?",
-    "pains.subtitle": "С этим к нам приходят чаще всего — и вот как мы помогаем",
-    "compare.title": "Самостоятельно или с Apelsin",
-    "compare.self": "Самостоятельно",
-    "compare.us": "С Apelsin Education",
-    "faq.title": "Частые вопросы",
-    "theme.dark": "Тёмная тема",
-    "theme.light": "Светлая тема",
+export const getLang = () => currentLang;
 
-    "hero.badge": "Онлайн и офлайн обучение",
-    "hero.title": "Учите языки с Apelsin Education",
-    "hero.text": "Английский и китайский язык, подготовка к IELTS — с опытными преподавателями. Занимайтесь онлайн из любой точки или приходите в наш учебный центр.",
-    "hero.cta": "Записаться на пробный урок",
-    "hero.more": "Выбрать язык",
-    "hero.stat1": "языка для изучения",
-    "hero.stat2": "формата обучения",
-    "hero.stat3": "пробный урок",
-    "hero.free": "Бесплатно",
-    "hero.card.translation": "Перевод",
-    "hero.lesson.title": "Онлайн-урок",
-    "hero.lesson.time": "Сегодня, 19:00",
-    "hero.progress.title": "Ваш прогресс",
+// Перевод по ключу: сначала текущий язык, потом русский, иначе сам ключ
+export const t = (key) =>
+  (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.ru[key] || key;
 
-    "langs.title": "Языки",
-    "langs.subtitle": "Выберите язык и удобный формат занятий. Скоро добавим новые языки!",
-    "filter.all": "Все",
-    "filter.online": "Онлайн",
-    "filter.offline": "Офлайн",
-    "card.levels": "Уровни",
-    "card.exam": "Экзамен",
-    "card.price": "от {price} ₸ / мес",
-    "card.signup": "Записаться",
-    "langs.empty": "Нет курсов в этом формате",
-    "langs.soon": "Скоро новые языки",
-    "langs.soonText": "Мы постоянно расширяем программу",
+// Выбирает вариант для текущего языка из объекта вида { ru: ..., kk: ... }
+export const pick = (item) => item[currentLang] || item.ru;
 
-    "format.online": "Онлайн",
-    "format.offline": "Офлайн",
+// Подписка на смену языка: fn вызывается при каждом применении языка
+export const onLangChange = (fn) => listeners.push(fn);
 
-    "formats.title": "Форматы обучения",
-    "formats.online.title": "Онлайн-уроки",
-    "formats.online.text": "Занятия по видеосвязи в реальном времени с преподавателем.",
-    "formats.online.l1": "Учитесь из дома или с работы",
-    "formats.online.l2": "Записи уроков и материалы в доступе",
-    "formats.online.l3": "Гибкое расписание",
-    "formats.offline.title": "Офлайн-уроки",
-    "formats.offline.text": "Живые занятия в группах или индивидуально в нашем учебном центре.",
-    "formats.offline.l1": "Живое общение и практика",
-    "formats.offline.l2": "Небольшие группы до 8 человек",
-    "formats.offline.l3": "Уютные оборудованные классы",
+function applyLanguage() {
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll(".lang-switch button").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === currentLang);
+  });
+  listeners.forEach((fn) => fn(currentLang));
+}
 
-    "how.title": "Как проходит обучение",
-    "how.s1.title": "Заявка",
-    "how.s1.text": "Оставьте заявку на сайте — мы перезвоним",
-    "how.s2.title": "Тест уровня",
-    "how.s2.text": "Определим ваш текущий уровень языка",
-    "how.s3.title": "Пробный урок",
-    "how.s3.text": "Бесплатное занятие онлайн или в центре",
-    "how.s4.title": "Обучение",
-    "how.s4.text": "Регулярные уроки и заметный прогресс",
+export function setLanguage(lang) {
+  currentLang = lang;
+  store.set("siteLang", lang);
+  applyLanguage();
+}
 
-    "form.title": "Запись на пробный урок",
-    "form.subtitle": "Оставьте контакты — менеджер свяжется с вами в течение дня.",
-    "form.name": "Ваше имя",
-    "form.phone": "Телефон",
-    "form.language": "Язык",
-    "form.format": "Формат",
-    "form.submit": "Отправить заявку",
-    "form.success": "Спасибо! Заявка отправлена, мы скоро свяжемся с вами.",
-    "form.error": "Пожалуйста, заполните имя и телефон.",
-
-    "footer.rights": "Все права защищены.",
-    "footer.contacts": "Контакты",
-    "footer.address": "Адрес учебного центра"
-  },
-
-  kk: {
-    "nav.languages": "Тілдер",
-    "nav.formats": "Форматтар",
-    "nav.how": "Оқу барысы",
-    "nav.signup": "Жазылу",
-    "nav.about": "Мектеп туралы",
-    "nav.faq": "Сұрақтар",
-
-    "about.title": "Мектеп туралы",
-    "about.text": "Apelsin Education — баға үшін емес, еркін сөйлеуіңіз үшін оқытатын тіл мектебі.",
-    "about.text2": "Біз ағылшын және қытай тілдерін оқытамыз, IELTS-ке дайындаймыз және жаңа тілдерді үнемі қосамыз. Сабақтар оқу орталығымызда және онлайн өтеді — балалар мен ересектерге арналған.",
-    "about.f1n": "8-ге дейін",
-    "about.f1": "топтағы оқушы саны",
-    "about.f2n": "60 мин",
-    "about.f2": "бір сабақтың ұзақтығы",
-    "about.f3n": "7+",
-    "about.f3": "жас — оқушылардың жасы",
-    "about.f4n": "A1–C1",
-    "about.f4": "барлық деңгейлер: нөлден еркін сөйлеуге дейін",
-
-    "why.title": "Неліктен Apelsin Education",
-    "why.subtitle": "Сөйлеп кетуіңіз үшін және бір айдан кейін тастамауыңыз үшін оқытамыз",
-    "pains.title": "Таныс па?",
-    "pains.subtitle": "Бізге көбіне осындай мәселелермен келеді — біз былай көмектесеміз",
-    "compare.title": "Өз бетімен бе, әлде Apelsin-мен бе",
-    "compare.self": "Өз бетімен",
-    "compare.us": "Apelsin Education-мен",
-    "faq.title": "Жиі қойылатын сұрақтар",
-    "theme.dark": "Қараңғы тақырып",
-    "theme.light": "Жарық тақырып",
-
-    "hero.badge": "Онлайн және офлайн оқыту",
-    "hero.title": "Apelsin Education-пен тіл үйреніңіз",
-    "hero.text": "Тәжірибелі мұғалімдермен ағылшын және қытай тілдері, IELTS-ке дайындық. Кез келген жерден онлайн оқыңыз немесе біздің оқу орталығымызға келіңіз.",
-    "hero.cta": "Сынақ сабаққа жазылу",
-    "hero.more": "Тілді таңдау",
-    "hero.stat1": "үйренуге арналған тіл",
-    "hero.stat2": "оқу форматы",
-    "hero.stat3": "сынақ сабақ",
-    "hero.free": "Тегін",
-    "hero.card.translation": "Аудармасы",
-    "hero.lesson.title": "Онлайн сабақ",
-    "hero.lesson.time": "Бүгін, 19:00",
-    "hero.progress.title": "Сіздің прогресіңіз",
-
-    "langs.title": "Тілдер",
-    "langs.subtitle": "Тілді және сабақтың ыңғайлы форматын таңдаңыз. Жақында жаңа тілдер қосамыз!",
-    "filter.all": "Барлығы",
-    "filter.online": "Онлайн",
-    "filter.offline": "Офлайн",
-    "card.levels": "Деңгейлер",
-    "card.exam": "Емтихан",
-    "card.price": "{price} ₸ / айына бастап",
-    "card.signup": "Жазылу",
-    "langs.empty": "Бұл форматта курстар жоқ",
-    "langs.soon": "Жақында жаңа тілдер",
-    "langs.soonText": "Біз бағдарламаны үнемі кеңейтеміз",
-
-    "format.online": "Онлайн",
-    "format.offline": "Офлайн",
-
-    "formats.title": "Оқу форматтары",
-    "formats.online.title": "Онлайн сабақтар",
-    "formats.online.text": "Мұғаліммен нақты уақытта бейнебайланыс арқылы сабақтар.",
-    "formats.online.l1": "Үйден немесе жұмыстан оқыңыз",
-    "formats.online.l2": "Сабақ жазбалары мен материалдар қолжетімді",
-    "formats.online.l3": "Икемді кесте",
-    "formats.offline.title": "Офлайн сабақтар",
-    "formats.offline.text": "Біздің оқу орталығымызда топтық немесе жеке сабақтар.",
-    "formats.offline.l1": "Тікелей қарым-қатынас және практика",
-    "formats.offline.l2": "8 адамға дейінгі шағын топтар",
-    "formats.offline.l3": "Жайлы әрі жабдықталған сыныптар",
-
-    "how.title": "Оқу қалай өтеді",
-    "how.s1.title": "Өтінім",
-    "how.s1.text": "Сайтта өтінім қалдырыңыз — біз қоңырау шаламыз",
-    "how.s2.title": "Деңгей тесті",
-    "how.s2.text": "Тіл деңгейіңізді анықтаймыз",
-    "how.s3.title": "Сынақ сабақ",
-    "how.s3.text": "Онлайн немесе орталықта тегін сабақ",
-    "how.s4.title": "Оқу",
-    "how.s4.text": "Тұрақты сабақтар және айқын нәтиже",
-
-    "form.title": "Сынақ сабаққа жазылу",
-    "form.subtitle": "Байланыс деректеріңізді қалдырыңыз — менеджер бір күн ішінде хабарласады.",
-    "form.name": "Атыңыз",
-    "form.phone": "Телефон",
-    "form.language": "Тіл",
-    "form.format": "Формат",
-    "form.submit": "Өтінім жіберу",
-    "form.success": "Рақмет! Өтінім жіберілді, біз жақында хабарласамыз.",
-    "form.error": "Атыңыз бен телефоныңызды толтырыңыз.",
-
-    "footer.rights": "Барлық құқықтар қорғалған.",
-    "footer.contacts": "Байланыс",
-    "footer.address": "Оқу орталығының мекенжайы"
-  }
-};
+// Вызывать последним, после init всех блоков: первое применение языка
+// заодно делает первую отрисовку всех подписавшихся блоков
+export function initI18n() {
+  document.querySelectorAll(".lang-switch button").forEach((btn) =>
+    btn.addEventListener("click", () => setLanguage(btn.dataset.lang))
+  );
+  applyLanguage();
+}
