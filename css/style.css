@@ -421,6 +421,9 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.2; }
 .form label { display: grid; gap: 6px; font-weight: 600; color: var(--heading); font-size: 14px; }
 .form input, .form select { padding: 13px 16px; border: 2px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 15px; outline: none; transition: .2s; background: var(--bg); color: var(--heading); }
 .form input:focus, .form select:focus { border-color: var(--orange); }
+.form .form__consent { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; color: var(--text); }
+.form .form__consent input { width: 18px; height: 18px; padding: 0; margin-top: 2px; flex-shrink: 0; accent-color: var(--orange); }
+.form__consent a { color: var(--orange); text-decoration: underline; }
 .form__message { font-weight: 600; font-size: 14px; min-height: 20px; }
 .form__message.success { color: #16a34a; }
 .form__message.error { color: #ef4444; }
@@ -430,6 +433,18 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.2; }
 .footer__inner { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
 .footer h4 { color: var(--white); margin-bottom: 10px; }
 .footer__copy { margin-top: 12px; font-size: 14px; }
+.footer a:hover { color: var(--orange); }
+
+/* Политика конфиденциальности */
+.policy { max-width: 820px; }
+.policy h1 { font-size: 36px; font-weight: 800; color: var(--heading); margin-bottom: 8px; }
+.policy h2 { font-size: 22px; text-align: left; margin: 36px 0 12px; }
+.policy p, .policy li { margin-bottom: 10px; line-height: 1.65; }
+.policy ul { padding-left: 22px; margin-bottom: 10px; }
+.policy a { color: var(--orange); text-decoration: underline; }
+.policy__meta { font-size: 14px; color: var(--text); }
+/* Незаполненные места черновика: видно сразу, чтобы не опубликовать случайно */
+.gap { background: #fef08a; color: #713f12; padding: 0 4px; border-radius: 4px; font-weight: 600; }
 
 /* Адаптив */
 @media (max-width: 960px) {
