@@ -58,7 +58,7 @@ export const LANGUAGES = [
   },
 
   // Пример нового языка (уберите // чтобы включить):
-  // ,{
+  // {
   //   id: "korean",
   //   flag: "img/flags/kr.svg",
   //   color: "#0ea5e9",
