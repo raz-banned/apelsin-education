@@ -1,8 +1,10 @@
+// @ts-check
 /*
  * ТЕКСТЫ БЛОКОВ «Почему мы», «Знакомо?», «Сами или с нами», «Вопросы»
  * ru — русский, kk — казахский. Пункты можно добавлять, удалять и менять местами.
  * icon — одна из иконок: users, chat, target, calendar, chart, swap
  */
+/** @type {import("../types.js").Content} */
 export const CONTENT = {
   why: [
     {

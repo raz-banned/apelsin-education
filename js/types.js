@@ -1,0 +1,51 @@
+/*
+ * Общие типы проекта (JSDoc). Кода здесь нет: файл импортируют только ради типов,
+ * например: @type {import("../types.js").Language[]}
+ * Проверку делает TypeScript, встроенный в VS Code; в браузер эти типы не попадают.
+ */
+
+/** @typedef {"ru" | "kk"} Lang Язык сайта: ru — русский, kk — казахский */
+
+/**
+ * Значение на каждом языке сайта: { ru: ..., kk: ... }
+ * @template T
+ * @typedef {Record<Lang, T>} Localized
+ */
+
+/** @typedef {"online" | "offline"} Format */
+
+/** @typedef {"users" | "chat" | "target" | "calendar" | "chart" | "swap"} IconName Иконки из <symbol id="i-..."> в index.html */
+
+/**
+ * @typedef {object} Language Курс в блоке «Языки»
+ * @property {string} id
+ * @property {string} flag Путь к флагу, например "img/flags/gb.svg"
+ * @property {string} color Цвет акцента карточки
+ * @property {Localized<string>} name
+ * @property {Localized<string>} description
+ * @property {string[]} levels
+ * @property {Format[]} formats
+ * @property {number} price Цена за месяц, тенге
+ * @property {boolean} [exam] Подготовка к экзамену: метка «Экзамен», не считается отдельным языком
+ * @property {Localized<string>} [levelsLabel] Своя подпись вместо «Уровни»
+ */
+
+/**
+ * @typedef {object} Content Тексты блоков «Почему мы», «Знакомо?», сравнения и вопросов
+ * @property {({ icon: IconName } & Localized<{ t: string, d: string }>)[]} why
+ * @property {Localized<{ q: string, a: string }>[]} pains
+ * @property {{ self: Localized<string[]>, us: Localized<string[]> }} compare
+ * @property {Localized<{ q: string, a: string }>[]} faq
+ */
+
+/**
+ * @typedef {object} HeroWord Слово в карточке на главном экране
+ * @property {string} flag
+ * @property {string} code Подпись языка: "EN", "中文"
+ * @property {string} word
+ * @property {string} tr Транскрипция
+ * @property {string} ru Перевод на русский
+ * @property {string} kk Перевод на казахский
+ */
+
+export {};
