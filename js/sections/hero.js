@@ -14,7 +14,7 @@ function showWord(i) {
   wordEl.textContent = w.word;
   wordEl.classList.toggle("is-long", w.word.length > 6); // длинные слова чуть мельче
   document.getElementById("wc-tr").textContent = w.tr;
-  document.getElementById("wc-translation").textContent = pick(w);
+  document.getElementById("wc-translation").textContent = pick(w.meaning);
   document.querySelectorAll("#wc-dots span").forEach((d, j) => d.classList.toggle("active", j === i));
 }
 
