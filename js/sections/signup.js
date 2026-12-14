@@ -26,6 +26,15 @@ function onSubmit(e) {
     return;
   }
 
+  // Без согласия не отправляем: показываем причину и ставим фокус на галочку,
+  // чтобы было видно, где кликнуть (работает и на телефоне, и с клавиатуры)
+  if (!form.elements.consent.checked) {
+    msg.textContent = t("form.consentError");
+    msg.className = "form__message error";
+    form.elements.consent.focus();
+    return;
+  }
+
   // TODO: отправка заявки на сервер / в Telegram / WhatsApp
   console.log("Заявка:", data);
 
