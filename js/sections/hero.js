@@ -14,7 +14,10 @@ function showWord(i) {
   wordEl.textContent = w.word;
   wordEl.classList.toggle("is-long", w.word.length > 6); // длинные слова чуть мельче
   document.getElementById("wc-tr").textContent = w.tr;
-  document.getElementById("wc-translation").textContent = pick(w);
+  const meaning = pick(w.meaning);
+  document.getElementById("wc-translation").textContent = meaning;
+  // Слово на языке сайта (Hello на английской версии) не переводим: перевод совпал бы со словом
+  document.getElementById("wordcard-body").classList.toggle("no-translation", meaning === w.word);
   document.querySelectorAll("#wc-dots span").forEach((d, j) => d.classList.toggle("active", j === i));
 }
 
