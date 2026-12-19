@@ -47,4 +47,15 @@
  * @property {Localized<string>} meaning Перевод слова на каждый язык сайта
  */
 
+/**
+ * @typedef {object} SiteInfo Реквизиты и контакты школы (js/data/site.js)
+ * @property {string} legalName Наименование как в реестре: ТОО «...»
+ * @property {string} bin БИН
+ * @property {string} legalAddress Юридический адрес
+ * @property {string} domain Адрес сайта без https://
+ * @property {string} phone Телефон в формате +7XXXXXXXXXX
+ * @property {boolean} whatsapp Есть ли WhatsApp на номере phone
+ * @property {{ name: string, url: string }[]} socials Соцсети в порядке показа
+ */
+
 export {};
