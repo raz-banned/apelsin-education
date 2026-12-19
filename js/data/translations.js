@@ -299,9 +299,13 @@ const EN = {
   "form.submit": "Send request",
   "form.success": "Thank you! Your request has been sent, we will contact you soon.",
   "form.error": "Please enter your name and phone number.",
+  "form.consent": "I consent to the processing of my personal data.",
+  "form.consentLink": "Privacy Policy",
+  "form.consentError": "Please tick the box to consent to the processing of your personal data.",
   "footer.rights": "All rights reserved.",
   "footer.contacts": "Contacts",
-  "footer.address": "Learning center address"
+  "footer.address": "Learning center address",
+  "footer.privacy": "Privacy Policy"
 };
 
 /**
