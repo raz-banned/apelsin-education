@@ -5,7 +5,7 @@
  * Карточка, фильтр и пункт в форме записи появятся автоматически.
  * Проверять через локальный сервер, а не двойным кликом по index.html (см. README.md).
  *
- * flag:    путь к картинке флага (положите SVG/PNG в папку img/flags/)
+ * flag:    путь к картинке флага (положите SVG/PNG в папку public/img/flags/)
  * formats: "online", "offline" — в каких форматах проходят уроки
  * price:   цена за месяц (тенге)
  *
@@ -17,7 +17,7 @@
 export const LANGUAGES = [
   {
     id: "english",
-    flag: "img/flags/gb.svg",
+    flag: "/img/flags/gb.svg",
     color: "#2563eb",
     name: { ru: "Английский язык", kk: "Ағылшын тілі", en: "English" },
     description: {
@@ -32,7 +32,7 @@ export const LANGUAGES = [
   {
     id: "ielts",
     exam: true,
-    flag: "img/flags/gb.svg",
+    flag: "/img/flags/gb.svg",
     color: "#7c3aed",
     name: { ru: "Подготовка к IELTS", kk: "IELTS-ке дайындық", en: "IELTS preparation" },
     description: {
@@ -47,7 +47,7 @@ export const LANGUAGES = [
   },
   {
     id: "chinese",
-    flag: "img/flags/cn.svg",
+    flag: "/img/flags/cn.svg",
     color: "#dc2626",
     name: { ru: "Китайский язык", kk: "Қытай тілі", en: "Chinese" },
     description: {
@@ -63,7 +63,7 @@ export const LANGUAGES = [
   // Пример нового языка (уберите // чтобы включить):
   // {
   //   id: "korean",
-  //   flag: "img/flags/kr.svg",
+  //   flag: "/img/flags/kr.svg",
   //   color: "#0ea5e9",
   //   name: { ru: "Корейский язык", kk: "Корей тілі", en: "Korean" },
   //   description: {
