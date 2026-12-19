@@ -48,4 +48,13 @@
  * @property {string} kk Перевод на казахский
  */
 
+/**
+ * @typedef {object} SiteInfo Реквизиты и контакты школы (js/data/site.js)
+ * @property {string} legalName Наименование как в реестре: ТОО «...»
+ * @property {string} bin БИН
+ * @property {string} legalAddress Юридический адрес
+ * @property {string} domain Адрес сайта без https://
+ * @property {string} phone Телефон в формате +7XXXXXXXXXX
+ */
+
 export {};

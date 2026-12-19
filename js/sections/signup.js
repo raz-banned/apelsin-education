@@ -26,7 +26,18 @@ function onSubmit(e) {
     return;
   }
 
-  // TODO: отправка заявки на сервер / в Telegram / WhatsApp
+  // Без согласия не отправляем: показываем причину и ставим фокус на галочку,
+  // чтобы было видно, где кликнуть (работает и на телефоне, и с клавиатуры)
+  if (!form.elements.consent.checked) {
+    msg.textContent = t("form.consentError");
+    msg.className = "form__message error";
+    form.elements.consent.focus();
+    return;
+  }
+
+  // TODO: отправка заявки в Telegram (предварительно, ждёт ответа юриста — см. privacy.html).
+  // Только через серверный обработчик, который хранит токен бота: токен в браузерном JS
+  // виден любому посетителю. Сервер тоже получает данные — указать его в privacy.html п. 5.2.
   console.log("Заявка:", data);
 
   msg.textContent = t("form.success");

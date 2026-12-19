@@ -322,6 +322,11 @@
             <option value="offline" data-i18n="format.offline">Офлайн</option>
           </select>
         </label>
+        <label class="form__consent">
+          <input type="checkbox" name="consent" required>
+          <span><span data-i18n="form.consent">Я даю согласие на обработку персональных данных.</span>
+            <a href="privacy.html" target="_blank" data-i18n="form.consentLink">Политика конфиденциальности</a></span>
+        </label>
         <button type="submit" class="btn btn--dark" data-i18n="form.submit">Отправить заявку</button>
         <p class="form__message" id="form-message"></p>
       </form>
@@ -334,11 +339,15 @@
       <div>
         <a href="#" class="logo logo--light"><img class="logo__icon" src="img/logo.png" alt="Apelsin Education"><span class="logo__text">Apelsin <b>Education</b></span></a>
         <p class="footer__copy">© <span id="year"></span> Apelsin Education. <span data-i18n="footer.rights"></span></p>
+        <p class="footer__copy"><a href="privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a></p>
       </div>
       <div>
         <h4 data-i18n="footer.contacts">Контакты</h4>
         <p>+7 (700) 000-00-00</p>
         <p data-i18n="footer.address">Адрес учебного центра</p>
+        <!-- TODO: добавить ссылки на соцсети школы (какие и адреса аккаунтов — уточнить у школы).
+             Если заявки начнут принимать и через соцсети, дополнить privacy.html п. 5.1, 6.1, 6.3
+             и выпустить новую редакцию политики. -->
       </div>
     </div>
   </footer>
