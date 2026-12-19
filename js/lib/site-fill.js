@@ -14,7 +14,9 @@ export function formatPhone(phone) {
 export function fillSite(root = document) {
   root.querySelectorAll("[data-site]").forEach((el) => {
     const key = el.dataset.site;
-    if (!Object.hasOwn(SITE, key)) {
+    // hasOwnProperty, а не Object.hasOwn: тот появился только в Safari 15.4, и на старых
+    // iPhone политика осталась бы без реквизитов. Собственный ключ, а не `in`: `in` нашёл бы toString
+    if (!Object.prototype.hasOwnProperty.call(SITE, key)) {
       console.warn(`site.js: нет ключа "${key}"`);
       return;
     }
