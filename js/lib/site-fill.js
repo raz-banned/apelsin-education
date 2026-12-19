@@ -18,6 +18,15 @@ export function formatPhone(phone) {
 // Элементы собираются через createElement, а не innerHTML: так строка из данных
 // никогда не станет HTML-кодом на странице
 function socialItem({ name, url }) {
+  // Только https: ссылка вида javascript:... выполнила бы код при нажатии
+  if (typeof name !== "string" || typeof url !== "string") {
+    console.warn("site.js: соцсеть пропущена — нужны name и url", { name, url });
+    return null;
+  }
+  if (!url.startsWith("https://")) {
+    console.warn(`site.js: соцсеть ${name} пропущена — ссылка не https`);
+    return null;
+  }
   const a = document.createElement("a");
   a.href = url;
   a.target = "_blank";
@@ -58,28 +67,43 @@ const SPECIAL = {
   },
   // Ставится на список (<ul>): одна ссылка не может содержать другие ссылки
   socials(el) {
-    el.replaceChildren(...SITE.socials.map(socialItem));
+    // Сначала собираем, потом очищаем: если сборка упадёт, старое содержимое останется.
+    // Не replaceChildren: его нет в Safari до 14
+    const items = SITE.socials.map(socialItem).filter(Boolean);
+    el.textContent = "";
+    el.append(...items);
   }
 };
 
+// Ошибка в одном элементе не должна ломать остальную страницу: в main.js после
+// подвала ещё запускается initI18n, который рисует почти все тексты
 export function fillSite(root = document) {
+  if (!root) return;
   root.querySelectorAll("[data-site]").forEach((el) => {
-    const key = el.dataset.site;
-    // hasOwnProperty, а не Object.hasOwn: тот появился только в Safari 15.4, и на старых
-    // iPhone политика осталась бы без реквизитов. Собственный ключ, а не `in`: `in` нашёл бы toString
-    if (!Object.prototype.hasOwnProperty.call(SITE, key)) {
-      console.warn(`site.js: нет ключа "${key}"`);
-      return;
+    try {
+      fillElement(el);
+    } catch (err) {
+      console.error(`site.js: не удалось вывести "${el.dataset.site}"`, err);
     }
-    if (Object.prototype.hasOwnProperty.call(SPECIAL, key)) {
-      SPECIAL[key](el);
-      return;
-    }
-    // Остальное подставляем только как текст: список или true/false так не вывести
-    if (typeof SITE[key] !== "string") {
-      console.warn(`site.js: "${key}" — не текст и нет в SPECIAL, через data-site его не вывести`);
-      return;
-    }
-    el.textContent = SITE[key];
   });
+}
+
+function fillElement(el) {
+  const key = el.dataset.site;
+  // hasOwnProperty, а не Object.hasOwn: тот появился только в Safari 15.4, и на старых
+  // iPhone политика осталась бы без реквизитов. Собственный ключ, а не `in`: `in` нашёл бы toString
+  if (!Object.prototype.hasOwnProperty.call(SITE, key)) {
+    console.warn(`site.js: нет ключа "${key}"`);
+    return;
+  }
+  if (Object.prototype.hasOwnProperty.call(SPECIAL, key)) {
+    SPECIAL[key](el);
+    return;
+  }
+  // Остальное подставляем только как текст: список или true/false так не вывести
+  if (typeof SITE[key] !== "string") {
+    console.warn(`site.js: "${key}" — не текст и нет в SPECIAL, через data-site его не вывести`);
+    return;
+  }
+  el.textContent = SITE[key];
 }
