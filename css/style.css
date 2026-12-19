@@ -438,6 +438,7 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.2; }
 .footer__contact:hover, .footer__contact:focus-visible { color: var(--orange); }
 /* [hidden] сам по себе проиграл бы display: inline-flex выше */
 .footer__contact[hidden] { display: none; }
+.footer__address { max-width: 300px; font-size: 14px; line-height: 1.5; }
 .footer__icon { width: 18px; height: 18px; flex-shrink: 0; }
 .socials { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding: 0; }
 .socials a {

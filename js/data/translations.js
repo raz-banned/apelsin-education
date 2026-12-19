@@ -96,8 +96,7 @@ const RU = {
   "form.error": "Пожалуйста, заполните имя и телефон.",
 
   "footer.rights": "Все права защищены.",
-  "footer.contacts": "Контакты",
-  "footer.address": "Адрес учебного центра"
+  "footer.contacts": "Контакты"
 };
 
 /**
@@ -199,8 +198,7 @@ const KK = {
   "form.error": "Атыңыз бен телефоныңызды толтырыңыз.",
 
   "footer.rights": "Барлық құқықтар қорғалған.",
-  "footer.contacts": "Байланыс",
-  "footer.address": "Оқу орталығының мекенжайы"
+  "footer.contacts": "Байланыс"
 };
 
 /**
@@ -292,8 +290,7 @@ const EN = {
   "form.success": "Thank you! Your request has been sent, we will contact you soon.",
   "form.error": "Please enter your name and phone number.",
   "footer.rights": "All rights reserved.",
-  "footer.contacts": "Contacts",
-  "footer.address": "Learning center address"
+  "footer.contacts": "Contacts"
 };
 
 /**
