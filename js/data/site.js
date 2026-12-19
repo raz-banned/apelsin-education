@@ -18,8 +18,7 @@ export const SITE = {
   phone: "+77084253255",
   whatsapp: true,
   socials: [
-    // Ссылка вида /share/ — перенаправление; постоянный адрес страницы надёжнее
-    { name: "Facebook", url: "https://www.facebook.com/share/1KynJEd6oh" },
+    { name: "Facebook", url: "https://www.facebook.com/people/Apelsineducation/61597069349992/" },
     { name: "Instagram", url: "https://www.instagram.com/apelsin.education" },
     { name: "Threads", url: "https://www.threads.com/@apelsin.education" },
     { name: "TikTok", url: "https://www.tiktok.com/@apelsin.education1" }
