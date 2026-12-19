@@ -19,7 +19,7 @@
 /**
  * @typedef {object} Language Курс в блоке «Языки»
  * @property {string} id
- * @property {string} flag Путь к флагу, например "img/flags/gb.svg"
+ * @property {string} flag Путь к флагу, например "/img/flags/gb.svg"
  * @property {string} color Цвет акцента карточки
  * @property {Localized<string>} name
  * @property {Localized<string>} description
