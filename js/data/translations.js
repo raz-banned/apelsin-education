@@ -1,5 +1,5 @@
 // @ts-check
-/* Переводы интерфейса сайта: ru — русский, kk — казахский */
+/* Переводы интерфейса сайта: ru — русский, kk — казахский, en — английский */
 
 // Русский — эталон: набор ключей берётся отсюда
 const RU = {
@@ -211,4 +211,101 @@ const KK = {
   "footer.privacy": "Құпиялылық саясаты"
 };
 
-export const TRANSLATIONS = { ru: RU, kk: KK };
+/**
+ * Английский — те же ключи, что и RU.
+ * @type {Record<keyof typeof RU, string>}
+ */
+const EN = {
+  "nav.languages": "Languages",
+  "nav.formats": "Formats",
+  "nav.how": "How it works",
+  "nav.signup": "Sign up",
+  "nav.about": "About",
+  "nav.faq": "FAQ",
+  "about.title": "About the school",
+  "about.text": "Apelsin Education is a language school where you learn not for grades, but to speak with confidence.",
+  "about.text2": "We teach English and Chinese, prepare students for IELTS and keep adding new languages. Classes take place at our learning center and online, for children and adults.",
+  "about.f1n": "up to 8",
+  "about.f1": "students per group",
+  "about.f2n": "60 min",
+  "about.f2": "per lesson",
+  "about.f3n": "7+",
+  "about.f3": "age of our students",
+  "about.f4n": "A1–C1",
+  "about.f4": "all levels, from zero to fluent",
+  "why.title": "Why Apelsin Education",
+  "why.subtitle": "We teach so that you start speaking, and don't give up after a month",
+  "pains.title": "Sound familiar?",
+  "pains.subtitle": "These are the most common reasons people come to us, and here is how we help",
+  "compare.title": "On your own or with Apelsin",
+  "compare.self": "On your own",
+  "compare.us": "With Apelsin Education",
+  "faq.title": "Frequently asked questions",
+  "theme.dark": "Dark theme",
+  "theme.light": "Light theme",
+  "hero.badge": "Online and offline classes",
+  "hero.title": "Learn languages with Apelsin Education",
+  "hero.text": "English, Chinese and IELTS preparation with experienced teachers. Study online from anywhere or come to our learning center.",
+  "hero.cta": "Book a trial lesson",
+  "hero.more": "Choose a language",
+  "hero.stat1": "languages to learn",
+  "hero.stat2": "learning formats",
+  "hero.stat3": "trial lesson",
+  "hero.free": "Free",
+  "hero.card.translation": "Translation",
+  "hero.lesson.title": "Online lesson",
+  "hero.lesson.time": "Today, 19:00",
+  "hero.progress.title": "Your progress",
+  "langs.title": "Languages",
+  "langs.subtitle": "Choose a language and a convenient format. New languages coming soon!",
+  "filter.all": "All",
+  "filter.online": "Online",
+  "filter.offline": "Offline",
+  "card.levels": "Levels",
+  "card.exam": "Exam",
+  "card.price": "from {price} ₸ / month",
+  "card.signup": "Sign up",
+  "langs.empty": "No courses in this format",
+  "langs.soon": "New languages coming soon",
+  "langs.soonText": "We are constantly expanding our program",
+  "format.online": "Online",
+  "format.offline": "Offline",
+  "formats.title": "Learning formats",
+  "formats.online.title": "Online lessons",
+  "formats.online.text": "Real-time video lessons with a teacher.",
+  "formats.online.l1": "Study from home or work",
+  "formats.online.l2": "Lesson recordings and materials available",
+  "formats.online.l3": "Flexible schedule",
+  "formats.offline.title": "Offline lessons",
+  "formats.offline.text": "In-person group or individual lessons at our learning center.",
+  "formats.offline.l1": "Live communication and practice",
+  "formats.offline.l2": "Small groups of up to 8 people",
+  "formats.offline.l3": "Cozy, well-equipped classrooms",
+  "how.title": "How it works",
+  "how.s1.title": "Request",
+  "how.s1.text": "Leave a request on the website and we will call you back",
+  "how.s2.title": "Level test",
+  "how.s2.text": "We will assess your current language level",
+  "how.s3.title": "Trial lesson",
+  "how.s3.text": "A free lesson online or at the center",
+  "how.s4.title": "Learning",
+  "how.s4.text": "Regular lessons and noticeable progress",
+  "form.title": "Book a trial lesson",
+  "form.subtitle": "Leave your contact details and a manager will get in touch within a day.",
+  "form.name": "Your name",
+  "form.phone": "Phone",
+  "form.language": "Language",
+  "form.format": "Format",
+  "form.submit": "Send request",
+  "form.success": "Thank you! Your request has been sent, we will contact you soon.",
+  "form.error": "Please enter your name and phone number.",
+  "footer.rights": "All rights reserved.",
+  "footer.contacts": "Contacts",
+  "footer.address": "Learning center address"
+};
+
+/**
+ * Словарь на каждый язык из Lang: добавили язык в Lang и забыли словарь — ошибка проверки.
+ * @type {Record<import("../types.js").Lang, Record<keyof typeof RU, string>>}
+ */
+export const TRANSLATIONS = { ru: RU, kk: KK, en: EN };

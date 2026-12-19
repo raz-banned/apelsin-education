@@ -4,10 +4,10 @@
  * Проверку делает TypeScript, встроенный в VS Code; в браузер эти типы не попадают.
  */
 
-/** @typedef {"ru" | "kk"} Lang Язык сайта: ru — русский, kk — казахский */
+/** @typedef {"ru" | "kk" | "en"} Lang Язык сайта: ru — русский, kk — казахский, en — английский */
 
 /**
- * Значение на каждом языке сайта: { ru: ..., kk: ... }
+ * Значение на каждом языке сайта: { ru: ..., kk: ..., en: ... }
  * @template T
  * @typedef {Record<Lang, T>} Localized
  */
@@ -44,8 +44,7 @@
  * @property {string} code Подпись языка: "EN", "中文"
  * @property {string} word
  * @property {string} tr Транскрипция
- * @property {string} ru Перевод на русский
- * @property {string} kk Перевод на казахский
+ * @property {Localized<string>} meaning Перевод слова на каждый язык сайта
  */
 
 /**

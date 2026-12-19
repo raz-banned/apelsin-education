@@ -189,6 +189,9 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.2; }
   display: inline-block; font-size: 20px; font-weight: 700; color: var(--orange);
   background: var(--orange-light); padding: 8px 18px; border-radius: 14px;
 }
+/* Класс ставит hero.js, когда перевод совпадает со словом (Hello на английской версии) */
+.wordcard__body.no-translation .wordcard__divider,
+.wordcard__body.no-translation .wordcard__translation { display: none; }
 .wordcard__body { text-align: center; }
 .wordcard__body.flip { animation: flip .75s ease-in-out; }
 @keyframes flip {
