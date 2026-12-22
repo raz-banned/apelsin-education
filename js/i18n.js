@@ -40,8 +40,8 @@ export function setLanguage(lang) {
 // Вызывать последним, после init всех блоков: первое применение языка
 // заодно делает первую отрисовку всех подписавшихся блоков
 export function initI18n() {
-  document.querySelectorAll(".lang-switch button").forEach((btn) =>
-    btn.addEventListener("click", () => setLanguage(btn.dataset.lang))
-  );
+  document
+    .querySelectorAll(".lang-switch button")
+    .forEach((btn) => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
   applyLanguage();
 }

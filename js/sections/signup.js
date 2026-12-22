@@ -5,7 +5,9 @@ import { t, pick, onLangChange } from "../i18n.js";
 function renderLanguageSelect() {
   const select = document.getElementById("form-language");
   const selected = select.value;
-  select.innerHTML = LANGUAGES.map((l) => `<option value="${l.id}">${pick(l.name)}</option>`).join("");
+  select.innerHTML = LANGUAGES.map((l) => `<option value="${l.id}">${pick(l.name)}</option>`).join(
+    "",
+  );
   if (selected) select.value = selected;
 }
 

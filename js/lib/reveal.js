@@ -1,15 +1,19 @@
 /* Плавное появление элементов при прокрутке */
 import { reduceMotion } from "./motion.js";
 
-const revealObserver = "IntersectionObserver" in window
-  ? new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.15, rootMargin: "0px 0px -60px 0px" })
-  : null;
+const revealObserver =
+  "IntersectionObserver" in window
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
+      )
+    : null;
 
 // Помечает элементы для анимации: type — откуда появляется, step — задержка между соседями (сек)
 export function addReveal(elements, type = "up", step = 0) {
@@ -48,8 +52,12 @@ export function initReveal() {
     [".form", "right", 0],
     [".footer__inner > *", "up", 0.1],
   ];
-  groups.forEach(([selector, type, step]) => addReveal(document.querySelectorAll(selector), type, step));
+  groups.forEach(([selector, type, step]) =>
+    addReveal(document.querySelectorAll(selector), type, step),
+  );
 
   // Облачки появляются после апельсина
-  document.querySelectorAll(".bubble").forEach((b, i) => b.style.setProperty("--delay", 0.5 + i * 0.2 + "s"));
+  document
+    .querySelectorAll(".bubble")
+    .forEach((b, i) => b.style.setProperty("--delay", 0.5 + i * 0.2 + "s"));
 }

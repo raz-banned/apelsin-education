@@ -10,9 +10,13 @@ const formatPrice = (n) => n.toLocaleString("ru-RU");
 
 function renderCards() {
   const box = document.getElementById("cards");
-  const list = LANGUAGES.filter((l) => currentFilter === "all" || l.formats.includes(currentFilter));
+  const list = LANGUAGES.filter(
+    (l) => currentFilter === "all" || l.formats.includes(currentFilter),
+  );
 
-  const cards = list.map((l) => `
+  const cards = list
+    .map(
+      (l) => `
     <article class="card${l.exam ? " card--exam" : ""}" style="--accent:${l.color}">
       ${l.exam ? `<span class="card__badge">${t("card.exam")}</span>` : ""}
       <img class="card__flag" src="${l.flag}" alt="" loading="lazy">
@@ -26,7 +30,9 @@ function renderCards() {
         <span class="card__price">${t("card.price").replace("{price}", formatPrice(l.price))}</span>
         <a href="#signup" class="btn btn--small" data-choose="${l.id}">${t("card.signup")}</a>
       </div>
-    </article>`).join("");
+    </article>`,
+    )
+    .join("");
 
   const soon = `
     <article class="card card--soon">
@@ -45,7 +51,7 @@ export function initLanguages() {
       currentFilter = btn.dataset.filter;
       document.querySelectorAll(".filter").forEach((b) => b.classList.toggle("active", b === btn));
       renderCards();
-    })
+    }),
   );
 
   // Кнопка «Записаться» в карточке подставляет язык в форму

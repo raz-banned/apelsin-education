@@ -18,7 +18,9 @@ function showWord(i) {
   document.getElementById("wc-translation").textContent = meaning;
   // Слово на языке сайта (Hello на английской версии) не переводим: перевод совпал бы со словом
   document.getElementById("wordcard-body").classList.toggle("no-translation", meaning === w.word);
-  document.querySelectorAll("#wc-dots span").forEach((d, j) => d.classList.toggle("active", j === i));
+  document
+    .querySelectorAll("#wc-dots span")
+    .forEach((d, j) => d.classList.toggle("active", j === i));
 }
 
 function nextWord() {
@@ -37,7 +39,9 @@ function initWordCard() {
   showWord(0);
   const body = document.getElementById("wordcard-body");
   body.addEventListener("animationend", () => body.classList.remove("flip"));
-  setInterval(() => { if (!document.hidden) nextWord(); }, 3200);
+  setInterval(() => {
+    if (!document.hidden) nextWord();
+  }, 3200);
   onLangChange(() => showWord(wordIndex));
 }
 
@@ -54,7 +58,9 @@ function initTilt() {
     card.style.setProperty("--gx", (x + 0.5) * 100 + "%");
     card.style.setProperty("--gy", (y + 0.5) * 100 + "%");
   });
-  visual.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  visual.addEventListener("mouseleave", () => {
+    card.style.transform = "";
+  });
 }
 
 // Лёгкий параллакс: карточки уходят чуть медленнее страницы
@@ -67,9 +73,16 @@ function initParallax() {
     if (y < innerHeight) heroStage.style.transform = `translateY(${y * 0.18}px)`;
     ticking = false;
   };
-  addEventListener("scroll", () => {
-    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
-  }, { passive: true });
+  addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(onScroll);
+        ticking = true;
+      }
+    },
+    { passive: true },
+  );
   onScroll();
 }
 

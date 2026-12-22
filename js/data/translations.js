@@ -11,8 +11,10 @@ const RU = {
   "nav.faq": "Вопросы",
 
   "about.title": "О школе",
-  "about.text": "Apelsin Education — языковая школа, где учат не ради оценок, а чтобы вы свободно говорили.",
-  "about.text2": "Мы преподаём английский и китайский, готовим к IELTS и постоянно добавляем новые языки. Занятия проходят в нашем учебном центре и онлайн — для детей и взрослых.",
+  "about.text":
+    "Apelsin Education — языковая школа, где учат не ради оценок, а чтобы вы свободно говорили.",
+  "about.text2":
+    "Мы преподаём английский и китайский, готовим к IELTS и постоянно добавляем новые языки. Занятия проходят в нашем учебном центре и онлайн — для детей и взрослых.",
   "about.f1n": "до 8",
   "about.f1": "учеников в группе",
   "about.f2n": "60 мин",
@@ -35,7 +37,8 @@ const RU = {
 
   "hero.badge": "Онлайн и офлайн обучение",
   "hero.title": "Учите языки с Apelsin Education",
-  "hero.text": "Английский и китайский язык, подготовка к IELTS — с опытными преподавателями. Занимайтесь онлайн из любой точки или приходите в наш учебный центр.",
+  "hero.text":
+    "Английский и китайский язык, подготовка к IELTS — с опытными преподавателями. Занимайтесь онлайн из любой точки или приходите в наш учебный центр.",
   "hero.cta": "Записаться на пробный урок",
   "hero.more": "Выбрать язык",
   "hero.stat1": "языка для изучения",
@@ -96,7 +99,7 @@ const RU = {
   "form.error": "Пожалуйста, заполните имя и телефон.",
 
   "footer.rights": "Все права защищены.",
-  "footer.contacts": "Контакты"
+  "footer.contacts": "Контакты",
 };
 
 /**
@@ -114,7 +117,8 @@ const KK = {
 
   "about.title": "Мектеп туралы",
   "about.text": "Apelsin Education — баға үшін емес, еркін сөйлеуіңіз үшін оқытатын тіл мектебі.",
-  "about.text2": "Біз ағылшын және қытай тілдерін оқытамыз, IELTS-ке дайындаймыз және жаңа тілдерді үнемі қосамыз. Сабақтар оқу орталығымызда және онлайн өтеді — балалар мен ересектерге арналған.",
+  "about.text2":
+    "Біз ағылшын және қытай тілдерін оқытамыз, IELTS-ке дайындаймыз және жаңа тілдерді үнемі қосамыз. Сабақтар оқу орталығымызда және онлайн өтеді — балалар мен ересектерге арналған.",
   "about.f1n": "8-ге дейін",
   "about.f1": "топтағы оқушы саны",
   "about.f2n": "60 мин",
@@ -137,7 +141,8 @@ const KK = {
 
   "hero.badge": "Онлайн және офлайн оқыту",
   "hero.title": "Apelsin Education-пен тіл үйреніңіз",
-  "hero.text": "Тәжірибелі мұғалімдермен ағылшын және қытай тілдері, IELTS-ке дайындық. Кез келген жерден онлайн оқыңыз немесе біздің оқу орталығымызға келіңіз.",
+  "hero.text":
+    "Тәжірибелі мұғалімдермен ағылшын және қытай тілдері, IELTS-ке дайындық. Кез келген жерден онлайн оқыңыз немесе біздің оқу орталығымызға келіңіз.",
   "hero.cta": "Сынақ сабаққа жазылу",
   "hero.more": "Тілді таңдау",
   "hero.stat1": "үйренуге арналған тіл",
@@ -198,7 +203,7 @@ const KK = {
   "form.error": "Атыңыз бен телефоныңызды толтырыңыз.",
 
   "footer.rights": "Барлық құқықтар қорғалған.",
-  "footer.contacts": "Байланыс"
+  "footer.contacts": "Байланыс",
 };
 
 /**
@@ -213,8 +218,10 @@ const EN = {
   "nav.about": "About",
   "nav.faq": "FAQ",
   "about.title": "About the school",
-  "about.text": "Apelsin Education is a language school where you learn not for grades, but to speak with confidence.",
-  "about.text2": "We teach English and Chinese, prepare students for IELTS and keep adding new languages. Classes take place at our learning center and online, for children and adults.",
+  "about.text":
+    "Apelsin Education is a language school where you learn not for grades, but to speak with confidence.",
+  "about.text2":
+    "We teach English and Chinese, prepare students for IELTS and keep adding new languages. Classes take place at our learning center and online, for children and adults.",
   "about.f1n": "up to 8",
   "about.f1": "students per group",
   "about.f2n": "60 min",
@@ -235,7 +242,8 @@ const EN = {
   "theme.light": "Light theme",
   "hero.badge": "Online and offline classes",
   "hero.title": "Learn languages with Apelsin Education",
-  "hero.text": "English, Chinese and IELTS preparation with experienced teachers. Study online from anywhere or come to our learning center.",
+  "hero.text":
+    "English, Chinese and IELTS preparation with experienced teachers. Study online from anywhere or come to our learning center.",
   "hero.cta": "Book a trial lesson",
   "hero.more": "Choose a language",
   "hero.stat1": "languages to learn",
@@ -290,7 +298,7 @@ const EN = {
   "form.success": "Thank you! Your request has been sent, we will contact you soon.",
   "form.error": "Please enter your name and phone number.",
   "footer.rights": "All rights reserved.",
-  "footer.contacts": "Contacts"
+  "footer.contacts": "Contacts",
 };
 
 /**
