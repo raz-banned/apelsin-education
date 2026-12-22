@@ -9,9 +9,26 @@ function renderLanguageSelect() {
   if (selected) select.value = selected;
 }
 
+// Подсвечивает поле, когда посетитель до него доберётся: страница ещё прокручивается
+// к форме, а на маленьком экране поле может остаться ниже края
+const pickedObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-picked");
+        pickedObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.9 })
+  : null;
+
 // Подставляет язык в форму (кнопка «Записаться» в карточке языка)
 export function chooseLanguage(id) {
-  document.getElementById("form-language").value = id;
+  const select = document.getElementById("form-language");
+  select.value = id;
+  if (!pickedObserver) return;
+  select.classList.remove("is-picked");
+  pickedObserver.unobserve(select); // иначе повторный выбор не запустит проверку заново
+  pickedObserver.observe(select);
 }
 
 function onSubmit(e) {
@@ -37,5 +54,7 @@ function onSubmit(e) {
 
 export function initSignup() {
   document.getElementById("form").addEventListener("submit", onSubmit);
+  const select = document.getElementById("form-language");
+  select.addEventListener("animationend", () => select.classList.remove("is-picked"));
   onLangChange(renderLanguageSelect);
 }
