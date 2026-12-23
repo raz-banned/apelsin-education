@@ -1437,6 +1437,17 @@ h4 {
 .form select:focus {
   border-color: var(--orange);
 }
+/* Язык подставлен из карточки курса: поле ненадолго подсвечивается, чтобы это заметили */
+.form select.is-picked {
+  animation: picked 1.8s ease-out;
+}
+@keyframes picked {
+  15%,
+  55% {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 4px rgba(255, 138, 0, 0.2);
+  }
+}
 .form__message {
   font-weight: 600;
   font-size: 14px;
