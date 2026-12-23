@@ -424,6 +424,9 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.2; }
 .form label { display: grid; gap: 6px; font-weight: 600; color: var(--heading); font-size: 14px; }
 .form input, .form select { padding: 13px 16px; border: 2px solid var(--border); border-radius: 12px; font-family: inherit; font-size: 15px; outline: none; transition: .2s; background: var(--bg); color: var(--heading); }
 .form input:focus, .form select:focus { border-color: var(--orange); }
+/* Язык подставлен из карточки курса: поле ненадолго подсвечивается, чтобы это заметили */
+.form select.is-picked { animation: picked 1.8s ease-out; }
+@keyframes picked { 15%, 55% { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(255,138,0,.2); } }
 .form__message { font-weight: 600; font-size: 14px; min-height: 20px; }
 .form__message.success { color: #16a34a; }
 .form__message.error { color: #ef4444; }
