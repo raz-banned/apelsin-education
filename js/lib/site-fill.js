@@ -72,7 +72,7 @@ const SPECIAL = {
     const items = SITE.socials.map(socialItem).filter(Boolean);
     el.textContent = "";
     el.append(...items);
-  }
+  },
 };
 
 // Ошибка в одном элементе не должна ломать остальную страницу: в main.js после

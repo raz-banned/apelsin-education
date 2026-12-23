@@ -7,10 +7,12 @@
 Нужны Node.js (версия в `.nvmrc`: `nvm use`) и pnpm.
 
 ```sh
-pnpm install     # один раз и после изменения package.json
-pnpm dev         # сервер разработки с автообновлением: http://localhost:5173
-pnpm build       # сборка в dist/ — то же делает Vercel
-pnpm preview     # открыть собранную версию из dist/
+pnpm install      # один раз и после изменения package.json
+pnpm dev          # сервер разработки с автообновлением: http://localhost:5173
+pnpm build        # сборка в dist/ — то же делает Vercel
+pnpm preview      # открыть собранную версию из dist/
+pnpm format       # отформатировать весь проект (Prettier)
+pnpm format:check # только проверить форматирование, ничего не меняя
 ```
 
 `index.html` нельзя открыть двойным кликом (`file://`): браузер заблокирует ES-модули.

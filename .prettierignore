@@ -1,0 +1,2 @@
+# Файл генерирует pnpm. dist/ и node_modules/ Prettier пропускает сам (.gitignore)
+pnpm-lock.yaml

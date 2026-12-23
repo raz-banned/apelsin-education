@@ -2,14 +2,10 @@
 
 export function initHeader() {
   const nav = document.getElementById("nav");
-  document
-    .getElementById("burger")
-    .addEventListener("click", () => nav.classList.toggle("open"));
+  document.getElementById("burger").addEventListener("click", () => nav.classList.toggle("open"));
   document
     .querySelectorAll(".nav a")
-    .forEach((a) =>
-      a.addEventListener("click", () => nav.classList.remove("open")),
-    );
+    .forEach((a) => a.addEventListener("click", () => nav.classList.remove("open")));
 
   const progressBar = document.getElementById("scroll-progress");
   const header = document.getElementById("header");

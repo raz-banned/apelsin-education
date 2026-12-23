@@ -5,21 +5,27 @@ import { t, pick, onLangChange } from "../i18n.js";
 function renderLanguageSelect() {
   const select = document.getElementById("form-language");
   const selected = select.value;
-  select.innerHTML = LANGUAGES.map((l) => `<option value="${l.id}">${pick(l.name)}</option>`).join("");
+  select.innerHTML = LANGUAGES.map((l) => `<option value="${l.id}">${pick(l.name)}</option>`).join(
+    "",
+  );
   if (selected) select.value = selected;
 }
 
 // Подсвечивает поле, когда посетитель до него доберётся: страница ещё прокручивается
 // к форме, а на маленьком экране поле может остаться ниже края
-const pickedObserver = "IntersectionObserver" in window
-  ? new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-picked");
-        pickedObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.9 })
-  : null;
+const pickedObserver =
+  "IntersectionObserver" in window
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-picked");
+            pickedObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.9 },
+      )
+    : null;
 
 // Подставляет язык в форму (кнопка «Записаться» в карточке языка)
 export function chooseLanguage(id) {
