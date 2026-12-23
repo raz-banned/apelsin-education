@@ -1739,6 +1739,10 @@ h4 {
 .js .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+/* Отдельное правило, а не строка выше: transform и scale рядом Vite при сжатии склеивает
+   в transform: scale(1), и тогда scale: 0.4 остаётся до конца анимации */
+.js .reveal--pop.is-visible {
   scale: 1;
 }
 
@@ -1781,7 +1785,9 @@ h4 {
   .js .reveal {
     opacity: 1;
     transform: none;
-    scale: 1;
     transition: none;
+  }
+  .js .reveal--pop {
+    scale: 1;
   }
 }
