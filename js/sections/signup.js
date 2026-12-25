@@ -2,8 +2,11 @@
 import { LANGUAGES } from "../data/languages.js";
 import { t, pick, onLangChange } from "../i18n.js";
 
+const getLanguageSelect = () =>
+  /** @type HTMLSelectElement */ (document.getElementById("form-language"));
+
 function renderLanguageSelect() {
-  const select = document.getElementById("form-language");
+  const select = getLanguageSelect();
   const selected = select.value;
   select.innerHTML = LANGUAGES.map((l) => `<option value="${l.id}">${pick(l.name)}</option>`).join(
     "",
@@ -29,7 +32,7 @@ const pickedObserver =
 
 // Подставляет язык в форму (кнопка «Записаться» в карточке языка)
 export function chooseLanguage(id) {
-  const select = document.getElementById("form-language");
+  const select = getLanguageSelect();
   select.value = id;
   if (!pickedObserver) return;
   select.classList.remove("is-picked");
@@ -42,8 +45,13 @@ function onSubmit(e) {
   const form = e.target;
   const msg = document.getElementById("form-message");
   const data = Object.fromEntries(new FormData(form));
+  const isFilled =
+    typeof data.name === "string" &&
+    typeof data.phone === "string" &&
+    data.name.trim() &&
+    data.phone.trim();
 
-  if (!data.name.trim() || !data.phone.trim()) {
+  if (!isFilled) {
     msg.textContent = t("form.error");
     msg.className = "form__message error";
     return;

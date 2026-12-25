@@ -12,9 +12,11 @@ import { initLanguages } from "./sections/languages.js";
 import { initContent } from "./sections/content.js";
 import { initSignup } from "./sections/signup.js";
 import { initFooter } from "./sections/footer.js";
+import { fillSite } from "./lib/site-fill.js";
 
 initReveal();
 initTheme();
+fillSite();
 initHeader();
 initHero();
 initLanguages();

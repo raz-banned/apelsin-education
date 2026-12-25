@@ -5,6 +5,7 @@
  * Запасного текста в HTML нет намеренно: вторая копия разошлась бы с site.js.
  */
 import { SITE } from "../data/site.js";
+import { getHTMLElements } from "./selector.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -76,10 +77,9 @@ const SPECIAL = {
 };
 
 // Ошибка в одном элементе не должна ломать остальную страницу: в main.js после
-// подвала ещё запускается initI18n, который рисует почти все тексты
-export function fillSite(root = document) {
-  if (!root) return;
-  root.querySelectorAll("[data-site]").forEach((el) => {
+// fillSite запускаются почти все блоки и initI18n, который рисует тексты
+export function fillSite() {
+  getHTMLElements("[data-site]").forEach((el) => {
     try {
       fillElement(el);
     } catch (err) {

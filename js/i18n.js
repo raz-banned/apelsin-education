@@ -3,6 +3,7 @@
  * Модуль ничего не знает о блоках страницы: блоки сами подписываются через onLangChange.
  */
 import { TRANSLATIONS } from "./data/translations.js";
+import { getHTMLElements } from "./lib/selector.js";
 import { store } from "./lib/storage.js";
 
 let currentLang = store.get("siteLang") || "ru";
@@ -22,10 +23,10 @@ export const onLangChange = (fn) => listeners.push(fn);
 
 function applyLanguage() {
   document.documentElement.lang = currentLang;
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
+  getHTMLElements("[data-i18n]").forEach((el) => {
     el.textContent = t(el.dataset.i18n);
   });
-  document.querySelectorAll(".lang-switch button").forEach((btn) => {
+  getHTMLElements(".lang-switch button").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === currentLang);
   });
   listeners.forEach((fn) => fn(currentLang));
@@ -40,8 +41,8 @@ export function setLanguage(lang) {
 // Вызывать последним, после init всех блоков: первое применение языка
 // заодно делает первую отрисовку всех подписавшихся блоков
 export function initI18n() {
-  document
-    .querySelectorAll(".lang-switch button")
-    .forEach((btn) => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
+  getHTMLElements(".lang-switch button").forEach((btn) =>
+    btn.addEventListener("click", () => setLanguage(btn.dataset.lang)),
+  );
   applyLanguage();
 }

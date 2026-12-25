@@ -13,6 +13,7 @@ pnpm build        # сборка в dist/ — то же делает Vercel
 pnpm preview      # открыть собранную версию из dist/
 pnpm format       # отформатировать весь проект (Prettier)
 pnpm format:check # только проверить форматирование, ничего не меняя
+pnpm typecheck    # проверить типы в JS (TypeScript по JSDoc)
 ```
 
 `index.html` нельзя открыть двойным кликом (`file://`): браузер заблокирует ES-модули.

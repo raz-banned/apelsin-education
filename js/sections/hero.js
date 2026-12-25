@@ -3,12 +3,13 @@ import { HERO_WORDS } from "../data/hero-words.js";
 import { LANGUAGES } from "../data/languages.js";
 import { pick, onLangChange } from "../i18n.js";
 import { reduceMotion } from "../lib/motion.js";
+import { getHTMLElement } from "../lib/selector.js";
 
 let wordIndex = 0;
 
 function showWord(i) {
   const w = HERO_WORDS[i];
-  document.getElementById("wc-flag").src = w.flag;
+  /** @type HTMLImageElement  */ (document.getElementById("wc-flag")).src = w.flag;
   document.getElementById("wc-code").textContent = w.code;
   const wordEl = document.getElementById("wc-word");
   wordEl.textContent = w.word;
@@ -49,7 +50,7 @@ function initWordCard() {
 function initTilt() {
   if (reduceMotion || matchMedia("(hover: none)").matches) return;
   const card = document.getElementById("wordcard");
-  const visual = document.querySelector(".hero__visual");
+  const visual = getHTMLElement(".hero__visual");
   visual.addEventListener("mousemove", (e) => {
     const r = card.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
@@ -88,7 +89,9 @@ function initParallax() {
 
 export function initHero() {
   // Экзамены (IELTS и т.п.) отдельными языками не считаем
-  document.getElementById("lang-count").textContent = LANGUAGES.filter((l) => !l.exam).length;
+  document.getElementById("lang-count").textContent = LANGUAGES.filter(
+    (l) => !l.exam,
+  ).length.toString();
   initWordCard();
   initTilt();
   initParallax();
