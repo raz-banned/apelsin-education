@@ -2,8 +2,12 @@
 import { LANGUAGES } from "../data/languages.js";
 import { t, pick, onLangChange } from "../i18n.js";
 import { addReveal } from "../lib/reveal.js";
+import { getHTMLElements } from "../lib/selector.js";
 import { chooseLanguage } from "./signup.js";
 
+/** @typedef {import('../types.js').Format | 'all'} Filter */
+
+/** @type Filter */
 let currentFilter = "all";
 
 const formatPrice = (n) => n.toLocaleString("ru-RU");
@@ -46,9 +50,9 @@ function renderCards() {
 }
 
 export function initLanguages() {
-  document.querySelectorAll(".filter").forEach((btn) =>
+  getHTMLElements(".filter").forEach((btn) =>
     btn.addEventListener("click", () => {
-      currentFilter = btn.dataset.filter;
+      currentFilter = /** @type Filter */ (btn.dataset.filter);
       document.querySelectorAll(".filter").forEach((b) => b.classList.toggle("active", b === btn));
       renderCards();
     }),
@@ -56,7 +60,8 @@ export function initLanguages() {
 
   // Кнопка «Записаться» в карточке подставляет язык в форму
   document.getElementById("cards").addEventListener("click", (e) => {
-    const link = e.target.closest("[data-choose]");
+    /** @type HTMLElement */
+    const link = /** @type HTMLElement */ (e.target).closest("[data-choose]");
     if (link) chooseLanguage(link.dataset.choose);
   });
 

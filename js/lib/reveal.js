@@ -1,5 +1,6 @@
 /* Плавное появление элементов при прокрутке */
 import { reduceMotion } from "./motion.js";
+import { getHTMLElements } from "./selector.js";
 
 const revealObserver =
   "IntersectionObserver" in window
@@ -34,7 +35,7 @@ export function addReveal(elements, type = "up", step = 0) {
 
 // Статичные элементы страницы (то, что рисуется из данных, анимирует свой блок)
 export function initReveal() {
-  const groups = [
+  const groups = /** @type {const} */ ([
     // [что анимировать, откуда, задержка между элементами]
     [".hero__content > *", "up", 0.12],
     [".hero__visual", "zoom", 0],
@@ -51,13 +52,11 @@ export function initReveal() {
     [".signup > div", "left", 0],
     [".form", "right", 0],
     [".footer__inner > *", "up", 0.1],
-  ];
+  ]);
   groups.forEach(([selector, type, step]) =>
     addReveal(document.querySelectorAll(selector), type, step),
   );
 
   // Облачки появляются после апельсина
-  document
-    .querySelectorAll(".bubble")
-    .forEach((b, i) => b.style.setProperty("--delay", 0.5 + i * 0.2 + "s"));
+  getHTMLElements(".bubble").forEach((b, i) => b.style.setProperty("--delay", 0.5 + i * 0.2 + "s"));
 }
