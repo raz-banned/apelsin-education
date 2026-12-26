@@ -86,15 +86,15 @@ export const CONTENT = {
       icon: "globe",
       ru: {
         t: "Учитесь из любой точки",
-        d: "Занимайтесь из дома или с работы, а записи уроков и материалы всегда в доступе.",
+        d: "Занимайтесь из дома или с работы, а записи уроков и материалы в доступе.",
       },
       kk: {
         t: "Кез келген жерден оқыңыз",
-        d: "Үйден немесе жұмыстан оқыңыз, ал сабақ жазбалары мен материалдар әрқашан қолжетімді.",
+        d: "Үйден немесе жұмыстан оқыңыз, ал сабақ жазбалары мен материалдар қолжетімді.",
       },
       en: {
         t: "Study from anywhere",
-        d: "Learn from home or work, with lesson recordings and materials always available.",
+        d: "Learn from home or work, with lesson recordings and materials available.",
       },
     },
   ],
