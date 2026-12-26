@@ -1,9 +1,10 @@
 /* Форма записи на пробный урок */
 import { LANGUAGES } from "../data/languages.js";
 import { t, pick, onLangChange } from "../i18n.js";
+import { isFormFilled } from "../lib/validate.js";
 
 const getLanguageSelect = () =>
-  /** @type HTMLSelectElement */ (document.getElementById("form-language"));
+  /** @type {HTMLSelectElement} */ (document.getElementById("form-language"));
 
 function renderLanguageSelect() {
   const select = getLanguageSelect();
@@ -45,13 +46,8 @@ function onSubmit(e) {
   const form = e.target;
   const msg = document.getElementById("form-message");
   const data = Object.fromEntries(new FormData(form));
-  const isFilled =
-    typeof data.name === "string" &&
-    typeof data.phone === "string" &&
-    data.name.trim() &&
-    data.phone.trim();
 
-  if (!isFilled) {
+  if (!isFormFilled(data)) {
     msg.textContent = t("form.error");
     msg.className = "form__message error";
     return;
