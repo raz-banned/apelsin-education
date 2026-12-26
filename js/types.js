@@ -12,9 +12,7 @@
  * @typedef {Record<Lang, T>} Localized
  */
 
-/** @typedef {"online" | "offline"} Format */
-
-/** @typedef {"users" | "chat" | "target" | "calendar" | "chart" | "swap"} IconName Иконки из <symbol id="i-..."> в index.html */
+/** @typedef {"users" | "chat" | "target" | "calendar" | "chart" | "globe"} IconName Иконки из <symbol id="i-..."> в index.html */
 
 /**
  * @typedef {object} Language Курс в блоке «Языки»
@@ -24,7 +22,6 @@
  * @property {Localized<string>} name
  * @property {Localized<string>} description
  * @property {string[]} levels
- * @property {Format[]} formats
  * @property {number} price Цена за месяц, тенге
  * @property {boolean} [exam] Подготовка к экзамену: метка «Экзамен», не считается отдельным языком
  * @property {Localized<string>} [levelsLabel] Своя подпись вместо «Уровни»
