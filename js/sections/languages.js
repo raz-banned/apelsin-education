@@ -7,7 +7,7 @@ import { chooseLanguage } from "./signup.js";
 
 /** @typedef {import('../types.js').Format | 'all'} Filter */
 
-/** @type Filter */
+/** @type {Filter} */
 let currentFilter = "all";
 
 const formatPrice = (n) => n.toLocaleString("ru-RU");
@@ -52,7 +52,7 @@ function renderCards() {
 export function initLanguages() {
   getHTMLElements(".filter").forEach((btn) =>
     btn.addEventListener("click", () => {
-      currentFilter = /** @type Filter */ (btn.dataset.filter);
+      currentFilter = /** @type {Filter} */ (btn.dataset.filter);
       document.querySelectorAll(".filter").forEach((b) => b.classList.toggle("active", b === btn));
       renderCards();
     }),
@@ -60,8 +60,8 @@ export function initLanguages() {
 
   // Кнопка «Записаться» в карточке подставляет язык в форму
   document.getElementById("cards").addEventListener("click", (e) => {
-    /** @type HTMLElement */
-    const link = /** @type HTMLElement */ (e.target).closest("[data-choose]");
+    /** @type {HTMLElement} */
+    const link = /** @type {HTMLElement} */ (e.target).closest("[data-choose]");
     if (link) chooseLanguage(link.dataset.choose);
   });
 

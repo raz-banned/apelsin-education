@@ -14,6 +14,7 @@ pnpm preview      # открыть собранную версию из dist/
 pnpm format       # отформатировать весь проект (Prettier)
 pnpm format:check # только проверить форматирование, ничего не меняя
 pnpm typecheck    # проверить типы в JS (TypeScript по JSDoc)
+pnpm test         # запустить тесты из tests/ (встроены в Node.js)
 ```
 
 `index.html` нельзя открыть двойным кликом (`file://`): браузер заблокирует ES-модули.
@@ -30,3 +31,4 @@ Vercel собирает сайт из `main` по настройкам в `verce
 - `js/sections/` — блоки страницы
 - `js/lib/` — общий код
 - `js/i18n.js` — язык сайта; `js/main.js` — точка входа
+- `tests/` — тесты логики, в сборку не попадают

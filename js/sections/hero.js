@@ -9,7 +9,7 @@ let wordIndex = 0;
 
 function showWord(i) {
   const w = HERO_WORDS[i];
-  /** @type HTMLImageElement  */ (document.getElementById("wc-flag")).src = w.flag;
+  /** @type {HTMLImageElement}  */ (document.getElementById("wc-flag")).src = w.flag;
   document.getElementById("wc-code").textContent = w.code;
   const wordEl = document.getElementById("wc-word");
   wordEl.textContent = w.word;
