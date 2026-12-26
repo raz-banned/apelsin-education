@@ -21,11 +21,6 @@
   --shadow: 0 10px 30px rgba(31, 41, 55, 0.08);
   --shadow-hover: 0 18px 40px rgba(31, 41, 55, 0.12);
 
-  --tag-online-bg: #e0f2fe;
-  --tag-online: #0369a1;
-  --tag-offline-bg: #dcfce7;
-  --tag-offline: #15803d;
-
   --radius: 18px;
 }
 
@@ -48,11 +43,6 @@
   --btn-dark: #0d0d0d;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   --shadow-hover: 0 18px 40px rgba(255, 138, 0, 0.15);
-
-  --tag-online-bg: rgba(14, 165, 233, 0.15);
-  --tag-online: #7dd3fc;
-  --tag-offline-bg: rgba(34, 197, 94, 0.15);
-  --tag-offline: #86efac;
 
   color-scheme: dark;
 }
@@ -790,34 +780,6 @@ h4 {
   font-size: 17px;
 }
 
-/* Фильтры */
-.filters {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
-}
-.filter {
-  border: 2px solid var(--border);
-  background: var(--surface);
-  padding: 10px 24px;
-  border-radius: 50px;
-  font-family: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
-  color: var(--text);
-}
-.filter:hover {
-  border-color: var(--orange);
-}
-.filter.active {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--white);
-}
-
 /* Карточки языков */
 .cards {
   display: grid;
@@ -896,25 +858,6 @@ h4 {
 .card p {
   margin-bottom: 18px;
 }
-.card__tags {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.tag {
-  font-size: 13px;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 50px;
-}
-.tag--online {
-  background: var(--tag-online-bg);
-  color: var(--tag-online);
-}
-.tag--offline {
-  background: var(--tag-offline-bg);
-  color: var(--tag-offline);
-}
 .card__levels {
   font-size: 14px;
   margin-bottom: 24px;
@@ -971,19 +914,16 @@ h4 {
 .card--soon p {
   margin: 0;
 }
-.empty {
-  text-align: center;
-  grid-column: 1 / -1;
-}
 
-/* Форматы */
-.formats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin-top: 40px;
-}
-.format {
+/* Онлайн-уроки */
+.online {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 40px auto 0;
   background: var(--surface);
   border-radius: var(--radius);
   padding: 40px;
@@ -992,11 +932,11 @@ h4 {
     transform 0.3s,
     box-shadow 0.3s;
 }
-.format:hover {
+.online:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-hover);
 }
-.format__icon {
+.online__icon {
   width: 76px;
   height: 76px;
   display: flex;
@@ -1005,28 +945,22 @@ h4 {
   background: var(--orange-light);
   color: var(--orange);
   border-radius: 22px;
-  margin-bottom: 22px;
   transition:
     background 0.35s,
     color 0.35s,
     transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.format__icon svg {
+.online__icon svg {
   width: 42px;
   height: 42px;
 }
-.format:hover .format__icon {
+.online:hover .online__icon {
   background: var(--orange);
   color: var(--white);
   transform: rotate(-8deg) scale(1.06);
 }
-.format__live {
+.online__live {
   animation: blink 1.6s ease-in-out infinite;
-}
-.format__flag {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: wave 2.4s ease-in-out infinite;
 }
 @keyframes blink {
   0%,
@@ -1037,30 +971,17 @@ h4 {
     opacity: 0.15;
   }
 }
-@keyframes wave {
-  0%,
-  100% {
-    transform: scaleX(1) skewY(0);
-  }
-  50% {
-    transform: scaleX(0.75) skewY(8deg);
-  }
-}
-.format h3 {
-  font-size: 24px;
-  margin-bottom: 10px;
-}
-.format p {
+.online p {
   margin-bottom: 18px;
 }
-.format ul {
+.online ul {
   list-style: none;
 }
-.format li {
+.online li {
   padding: 6px 0 6px 30px;
   position: relative;
 }
-.format li::before {
+.online li::before {
   content: "✓";
   position: absolute;
   left: 0;
@@ -1605,7 +1526,6 @@ h4 {
   .section h2 {
     font-size: 30px;
   }
-  .formats,
   .steps,
   .why,
   .pains,
@@ -1768,7 +1688,7 @@ h4 {
   .wordcard-wrap,
   .mini,
   .mini__live::after,
-  .format__icon *,
+  .online__icon *,
   .card__soon-icon svg {
     animation: none !important;
   }

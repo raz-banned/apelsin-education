@@ -2,11 +2,10 @@
 /*
  * СПИСОК ЯЗЫКОВ / ТІЛДЕР ТІЗІМІ
  * Чтобы добавить новый язык — скопируйте один объект и измените поля.
- * Карточка, фильтр и пункт в форме записи появятся автоматически.
+ * Карточка и пункт в форме записи появятся автоматически.
  * Проверять через локальный сервер, а не двойным кликом по index.html (см. README.md).
  *
  * flag:    путь к картинке флага (положите SVG/PNG в папку public/img/flags/)
- * formats: "online", "offline" — в каких форматах проходят уроки
  * price:   цена за месяц (тенге)
  *
  * Для подготовки к экзамену (IELTS, HSK, TOPIK и т.п.) добавьте:
@@ -26,7 +25,6 @@ export const LANGUAGES = [
       en: "Conversational English, grammar, IELTS and exam preparation. For children and adults.",
     },
     levels: ["A1", "A2", "B1", "B2", "C1"],
-    formats: ["online", "offline"],
     price: 25000,
   },
   {
@@ -42,7 +40,6 @@ export const LANGUAGES = [
     },
     levelsLabel: { ru: "Целевой балл", kk: "Мақсатты балл", en: "Target score" },
     levels: ["5.5", "6.0", "6.5", "7.0", "7.5+"],
-    formats: ["online", "offline"],
     price: 35000,
   },
   {
@@ -56,7 +53,6 @@ export const LANGUAGES = [
       en: "Characters, pronunciation and tones, speaking practice, HSK preparation.",
     },
     levels: ["HSK 1", "HSK 2", "HSK 3", "HSK 4", "HSK 5"],
-    formats: ["online", "offline"],
     price: 30000,
   },
 
@@ -72,7 +68,6 @@ export const LANGUAGES = [
   //     en: "Hangul, conversation, TOPIK preparation."
   //   },
   //   levels: ["TOPIK 1", "TOPIK 2", "TOPIK 3"],
-  //   formats: ["online"],
   //   price: 28000
   // }
 ];

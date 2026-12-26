@@ -128,17 +128,6 @@
         <path d="M3 20h18M6 20v-6M11 20V9M16 20v-9M21 4l-5 4-4-3-6 5" />
       </symbol>
       <symbol
-        id="i-swap"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M4 8h15M15.5 4.5 19 8l-3.5 3.5M20 16H5M8.5 12.5 5 16l3.5 3.5" />
-      </symbol>
-      <symbol
         id="i-check"
         viewBox="0 0 24 24"
         fill="none"
@@ -241,7 +230,7 @@
         <nav class="nav" id="nav">
           <a href="#about" data-i18n="nav.about">О школе</a>
           <a href="#languages" data-i18n="nav.languages">Языки</a>
-          <a href="#formats" data-i18n="nav.formats">Форматы</a>
+          <a href="#online" data-i18n="nav.online">Онлайн-уроки</a>
           <a href="#faq" data-i18n="nav.faq">Вопросы</a>
         </nav>
 
@@ -275,7 +264,7 @@
       <section class="hero">
         <div class="container hero__inner">
           <div class="hero__content">
-            <span class="badge" data-i18n="hero.badge">Онлайн и офлайн обучение</span>
+            <span class="badge" data-i18n="hero.badge">Онлайн-обучение</span>
             <h1 data-i18n="hero.title">Учите языки с Apelsin Education</h1>
             <p data-i18n="hero.text"></p>
             <div class="hero__buttons">
@@ -284,7 +273,6 @@
             </div>
             <div class="stats">
               <div><strong id="lang-count">2</strong><span data-i18n="hero.stat1"></span></div>
-              <div><strong>2</strong><span data-i18n="hero.stat2"></span></div>
               <div>
                 <strong data-i18n="hero.free">Бесплатно</strong><span data-i18n="hero.stat3"></span>
               </div>
@@ -343,12 +331,6 @@
           <h2 data-i18n="langs.title">Языки</h2>
           <p class="section__subtitle" data-i18n="langs.subtitle"></p>
 
-          <div class="filters">
-            <button class="filter active" data-filter="all" data-i18n="filter.all">Все</button>
-            <button class="filter" data-filter="online" data-i18n="filter.online">Онлайн</button>
-            <button class="filter" data-filter="offline" data-i18n="filter.offline">Офлайн</button>
-          </div>
-
           <div class="cards" id="cards"></div>
         </div>
       </section>
@@ -398,68 +380,40 @@
       </div>
     </section>
 
-    <!-- Форматы -->
-    <section class="section section--alt" id="formats">
+    <!-- Онлайн-уроки -->
+    <section class="section section--alt" id="online">
       <div class="container">
-        <h2 data-i18n="formats.title">Форматы обучения</h2>
-        <div class="formats">
-          <div class="format">
-            <div class="format__icon">
-              <svg
-                viewBox="0 0 48 48"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="8" y="9" width="32" height="22" rx="3" />
-                <path d="M4 38h40l-3.5-7h-33z" />
-                <circle cx="24" cy="17.5" r="3.8" />
-                <path d="M17.5 27c1.4-3 3.8-4.4 6.5-4.4s5.1 1.4 6.5 4.4" />
-                <circle
-                  class="format__live"
-                  cx="35"
-                  cy="13.5"
-                  r="1.6"
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </svg>
-            </div>
-            <h3 data-i18n="formats.online.title"></h3>
-            <p data-i18n="formats.online.text"></p>
-            <ul>
-              <li data-i18n="formats.online.l1"></li>
-              <li data-i18n="formats.online.l2"></li>
-              <li data-i18n="formats.online.l3"></li>
-            </ul>
+        <h2 data-i18n="online.title">Онлайн-уроки</h2>
+        <div class="online">
+          <div class="online__icon">
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="8" y="9" width="32" height="22" rx="3" />
+              <path d="M4 38h40l-3.5-7h-33z" />
+              <circle cx="24" cy="17.5" r="3.8" />
+              <path d="M17.5 27c1.4-3 3.8-4.4 6.5-4.4s5.1 1.4 6.5 4.4" />
+              <circle
+                class="online__live"
+                cx="35"
+                cy="13.5"
+                r="1.6"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
           </div>
-          <div class="format">
-            <div class="format__icon">
-              <svg
-                viewBox="0 0 48 48"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M5 42h38" />
-                <path d="M10 42V22l14-9 14 9v20" />
-                <path d="M24 13V5" />
-                <path class="format__flag" d="M24 5.5l8 2.5-8 2.5" />
-                <path d="M20 42v-8.5h8V42" />
-                <path d="M15 27h3.5M29.5 27H33M15 34h3.5M29.5 34H33" />
-                <circle cx="24" cy="23.5" r="3" />
-              </svg>
-            </div>
-            <h3 data-i18n="formats.offline.title"></h3>
-            <p data-i18n="formats.offline.text"></p>
+          <div>
+            <p data-i18n="online.text"></p>
             <ul>
-              <li data-i18n="formats.offline.l1"></li>
-              <li data-i18n="formats.offline.l2"></li>
-              <li data-i18n="formats.offline.l3"></li>
+              <li data-i18n="online.l1"></li>
+              <li data-i18n="online.l2"></li>
+              <li data-i18n="online.l3"></li>
             </ul>
           </div>
         </div>
@@ -539,13 +493,6 @@
           <label
             ><span data-i18n="form.language"></span>
             <select name="language" id="form-language"></select>
-          </label>
-          <label
-            ><span data-i18n="form.format"></span>
-            <select name="format" id="form-format">
-              <option value="online" data-i18n="format.online">Онлайн</option>
-              <option value="offline" data-i18n="format.offline">Офлайн</option>
-            </select>
           </label>
           <button type="submit" class="btn btn--dark" data-i18n="form.submit">
             Отправить заявку

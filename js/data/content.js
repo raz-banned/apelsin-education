@@ -2,7 +2,7 @@
 /*
  * ТЕКСТЫ БЛОКОВ «Почему мы», «Знакомо?», «Сами или с нами», «Вопросы»
  * ru — русский, kk — казахский, en — английский. Пункты можно добавлять, удалять и менять местами.
- * icon — одна из иконок: users, chat, target, calendar, chart, swap
+ * icon — одна из иконок: users, chat, target, calendar, chart, globe
  */
 /** @type {import("../types.js").Content} */
 export const CONTENT = {
@@ -83,18 +83,18 @@ export const CONTENT = {
       },
     },
     {
-      icon: "swap",
+      icon: "globe",
       ru: {
-        t: "Онлайн и офлайн — как удобно",
-        d: "Занимайтесь в центре, онлайн или совмещайте оба формата.",
+        t: "Учитесь из любой точки",
+        d: "Занимайтесь из дома или с работы, а записи уроков и материалы в доступе.",
       },
       kk: {
-        t: "Онлайн және офлайн — қалай ыңғайлы",
-        d: "Орталықта, онлайн немесе екі форматты қатар оқыңыз.",
+        t: "Кез келген жерден оқыңыз",
+        d: "Үйден немесе жұмыстан оқыңыз, ал сабақ жазбалары мен материалдар қолжетімді.",
       },
       en: {
-        t: "Online and offline, as you prefer",
-        d: "Study at our center, online, or combine both formats.",
+        t: "Study from anywhere",
+        d: "Learn from home or work, with lesson recordings and materials available.",
       },
     },
   ],
@@ -131,15 +131,15 @@ export const CONTENT = {
     {
       ru: {
         q: "Нет времени ездить на курсы",
-        a: "Занимайтесь онлайн из дома — с тем же преподавателем и по той же программе.",
+        a: "Все уроки проходят онлайн: занимайтесь из дома или с работы и не тратьте время на дорогу.",
       },
       kk: {
         q: "Курсқа барып-келуге уақыт жоқ",
-        a: "Үйден онлайн оқыңыз — сол мұғаліммен, сол бағдарлама бойынша.",
+        a: "Барлық сабақ онлайн өтеді: үйден немесе жұмыстан оқыңыз, жолға уақыт жұмсамайсыз.",
       },
       en: {
         q: "No time to travel to classes",
-        a: "Study online from home, with the same teacher and the same program.",
+        a: "All lessons are online: study from home or work and spend no time on travel.",
       },
     },
     {
@@ -248,20 +248,6 @@ export const CONTENT = {
       en: {
         q: "How long is a lesson and how often are classes?",
         a: "A lesson lasts 60 minutes, usually 2–3 times a week. We will work out the exact schedule together.",
-      },
-    },
-    {
-      ru: {
-        q: "Можно перейти с офлайна на онлайн?",
-        a: "Да, формат можно менять: например, заниматься в центре, а в поездке продолжать онлайн.",
-      },
-      kk: {
-        q: "Офлайннан онлайнға ауысуға бола ма?",
-        a: "Иә, форматты өзгертуге болады: мысалы, орталықта оқып, сапар кезінде онлайн жалғастыру.",
-      },
-      en: {
-        q: "Can I switch from offline to online?",
-        a: "Yes, you can change the format: for example, study at the center and continue online while traveling.",
       },
     },
     {
