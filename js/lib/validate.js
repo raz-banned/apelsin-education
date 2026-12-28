@@ -1,3 +1,6 @@
+// Наибольшая длина полей. Те же числа — в maxlength у полей формы в index.html
+export const FIELD_LIMITS = { name: 100, phone: 30 };
+
 /**
  * @param {unknown} value
  * @returns {boolean}
