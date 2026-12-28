@@ -166,9 +166,9 @@ h4 {
 }
 .nav {
   display: flex;
-  gap: 28px;
+  gap: 18px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
 }
 .nav a {
   white-space: nowrap;
@@ -1232,6 +1232,15 @@ h4 {
   background: var(--white);
 }
 
+/* Учёба за рубежом */
+.abroad {
+  text-align: center;
+}
+.abroad__note {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
 /* Частые вопросы */
 .faq {
   max-width: 820px;
@@ -1487,7 +1496,7 @@ h4 {
   }
 }
 /* Меню-бургер включается, когда пункты меню перестают помещаться в строку */
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
   .nav {
     display: none;
     position: absolute;
@@ -1498,6 +1507,7 @@ h4 {
     flex-direction: column;
     padding: 20px;
     gap: 16px;
+    font-size: 15px;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
   }
   .nav.open {
