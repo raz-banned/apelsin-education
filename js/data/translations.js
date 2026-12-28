@@ -9,6 +9,7 @@ const RU = {
   "nav.signup": "Записаться",
   "nav.about": "О школе",
   "nav.faq": "Вопросы",
+  "nav.abroad": "За рубежом",
 
   "about.title": "О школе",
   "about.text":
@@ -31,6 +32,11 @@ const RU = {
   "compare.title": "Самостоятельно или с Apelsin",
   "compare.self": "Самостоятельно",
   "compare.us": "С Apelsin Education",
+  "abroad.title": "Учёба за рубежом",
+  "abroad.text":
+    "Хотите поступить в зарубежный университет? Ответьте на вопросы анкеты — специалист изучит ответы и подготовит индивидуальный план поступления.",
+  "abroad.cta": "Заполнить анкету",
+  "abroad.note": "Займёт 5–10 минут. Анкета откроется в новой вкладке.",
   "faq.title": "Частые вопросы",
   "theme.dark": "Тёмная тема",
   "theme.light": "Светлая тема",
@@ -99,6 +105,7 @@ const KK = {
   "nav.signup": "Жазылу",
   "nav.about": "Мектеп туралы",
   "nav.faq": "Сұрақтар",
+  "nav.abroad": "Шетелде оқу",
 
   "about.title": "Мектеп туралы",
   "about.text": "Apelsin Education — баға үшін емес, еркін сөйлеуіңіз үшін оқытатын тіл мектебі.",
@@ -120,6 +127,11 @@ const KK = {
   "compare.title": "Өз бетімен бе, әлде Apelsin-мен бе",
   "compare.self": "Өз бетімен",
   "compare.us": "Apelsin Education-мен",
+  "abroad.title": "Шетелде оқу",
+  "abroad.text":
+    "Шетелдік университетке түскіңіз келе ме? Сауалнаманы толтырыңыз — маман жауаптарыңызды қарап, оқуға түсудің жеке жоспарын дайындайды.",
+  "abroad.cta": "Сауалнаманы толтыру",
+  "abroad.note": "5–10 минут алады. Сауалнама жаңа қойындыда ашылады.",
   "faq.title": "Жиі қойылатын сұрақтар",
   "theme.dark": "Қараңғы тақырып",
   "theme.light": "Жарық тақырып",
@@ -187,6 +199,7 @@ const EN = {
   "nav.signup": "Sign up",
   "nav.about": "About",
   "nav.faq": "FAQ",
+  "nav.abroad": "Study abroad",
   "about.title": "About the school",
   "about.text":
     "Apelsin Education is a language school where you learn not for grades, but to speak with confidence.",
@@ -207,6 +220,11 @@ const EN = {
   "compare.title": "On your own or with Apelsin",
   "compare.self": "On your own",
   "compare.us": "With Apelsin Education",
+  "abroad.title": "Study abroad",
+  "abroad.text":
+    "Planning to apply to a university abroad? Fill in the questionnaire, and a specialist will review your answers and prepare a personal admission plan.",
+  "abroad.cta": "Fill in the questionnaire",
+  "abroad.note": "Takes 5–10 minutes. Opens in a new tab, in Kazakh and Russian.",
   "faq.title": "Frequently asked questions",
   "theme.dark": "Dark theme",
   "theme.light": "Light theme",

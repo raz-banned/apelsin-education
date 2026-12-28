@@ -52,6 +52,7 @@
  * @property {string} domain Адрес сайта без https://
  * @property {string} phone Телефон в формате +7XXXXXXXXXX
  * @property {boolean} whatsapp Есть ли WhatsApp на номере phone
+ * @property {string} abroadForm Ссылка на анкету абитуриента (https)
  * @property {{ name: string, url: string }[]} socials Соцсети в порядке показа
  */
 

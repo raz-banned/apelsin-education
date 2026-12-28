@@ -231,6 +231,7 @@
           <a href="#about" data-i18n="nav.about">О школе</a>
           <a href="#languages" data-i18n="nav.languages">Языки</a>
           <a href="#online" data-i18n="nav.online">Онлайн-уроки</a>
+          <a href="#abroad" data-i18n="nav.abroad">За рубежом</a>
           <a href="#faq" data-i18n="nav.faq">Вопросы</a>
         </nav>
 
@@ -466,8 +467,27 @@
       </div>
     </section>
 
+    <!-- Учёба за рубежом: анкета абитуриента (Google Форма, адрес — в js/data/site.js) -->
+    <section class="section" id="abroad">
+      <div class="container">
+        <h2 data-i18n="abroad.title">Учёба за рубежом</h2>
+        <p class="section__subtitle" data-i18n="abroad.text"></p>
+        <div class="abroad">
+          <a
+            class="btn"
+            data-site="abroadForm"
+            data-i18n="abroad.cta"
+            target="_blank"
+            rel="noopener"
+            >Заполнить анкету</a
+          >
+          <p class="abroad__note" data-i18n="abroad.note"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Частые вопросы -->
-    <section class="section" id="faq">
+    <section class="section section--alt" id="faq">
       <div class="container">
         <h2 data-i18n="faq.title">Частые вопросы</h2>
         <div class="faq" id="faq-list"></div>

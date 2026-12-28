@@ -44,6 +44,7 @@ export function initReveal() {
     [".section__subtitle", "up", 0],
     [".online", "up", 0],
     [".step", "up", 0.12],
+    [".abroad", "up", 0],
     [".about__text", "left", 0],
     [".fact", "pop", 0.1],
     [".compare__col--self", "left", 0],

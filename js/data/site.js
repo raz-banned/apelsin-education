@@ -6,6 +6,7 @@
  *
  * phone:    только цифры с +7, без пробелов — красивый вид собирается автоматически
  * whatsapp: true — на номере phone есть WhatsApp (номер второй раз не пишем)
+ * abroadForm: анкета абитуриента (Google Форма), кнопка в блоке «Учёба за рубежом»
  * socials:  порядок в списке = порядок на сайте
  */
 /** @type {import("../types.js").SiteInfo} */
@@ -17,6 +18,7 @@ export const SITE = {
   domain: "apelsin-education.com",
   phone: "+77084253255",
   whatsapp: true,
+  abroadForm: "https://forms.gle/YM2Vz8MnqAvcnJf68",
   socials: [
     { name: "Facebook", url: "https://www.facebook.com/people/Apelsineducation/61597069349992/" },
     { name: "Instagram", url: "https://www.instagram.com/apelsin.education" },
