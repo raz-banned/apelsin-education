@@ -3,7 +3,7 @@ import { LANGUAGES } from "../data/languages.js";
 import { t, pick, onLangChange } from "../i18n.js";
 import { SITE } from "../data/site.js";
 import { formatPhone } from "../lib/site-fill.js";
-import { isFormFilled } from "../lib/validate.js";
+import { isFormFilled, normalizePhone } from "../lib/validate.js";
 
 const SEND_TIMEOUT = 15000; // больше, чем TELEGRAM_TIMEOUT в api/signup.js: сервер ответит первым
 
@@ -73,6 +73,12 @@ async function onSubmit(e) {
 
   if (!isFormFilled(data)) {
     msg.textContent = t("form.error");
+    msg.className = "form__message error";
+    return;
+  }
+
+  if (!normalizePhone(data.phone)) {
+    msg.textContent = t("form.phoneError");
     msg.className = "form__message error";
     return;
   }

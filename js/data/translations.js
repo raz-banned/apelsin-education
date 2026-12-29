@@ -88,6 +88,8 @@ const RU = {
   "form.submit": "Отправить заявку",
   "form.success": "Спасибо! Заявка отправлена, мы скоро свяжемся с вами.",
   "form.error": "Пожалуйста, заполните имя и телефон.",
+  "form.phoneError":
+    "Проверьте номер телефона. Укажите его с кодом страны, например +7 700 123-45-67.",
   "form.sending": "Отправляем…",
   "form.sendError": "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам:",
 
@@ -185,6 +187,7 @@ const KK = {
   "form.submit": "Өтінім жіберу",
   "form.success": "Рақмет! Өтінім жіберілді, біз жақында хабарласамыз.",
   "form.error": "Атыңыз бен телефоныңызды толтырыңыз.",
+  "form.phoneError": "Телефон нөмірін тексеріңіз. Оны ел кодымен жазыңыз, мысалы +7 700 123-45-67.",
   "form.sending": "Жіберілуде…",
   "form.sendError": "Өтінім жіберілмеді. Қайталап көріңіз немесе бізге қоңырау шалыңыз:",
 
@@ -275,6 +278,8 @@ const EN = {
   "form.submit": "Send request",
   "form.success": "Thank you! Your request has been sent, we will contact you soon.",
   "form.error": "Please enter your name and phone number.",
+  "form.phoneError":
+    "Please check your phone number. Include the country code, for example +7 700 123-45-67.",
   "form.sending": "Sending…",
   "form.sendError": "We couldn't send your request. Please try again or call us:",
   "footer.rights": "All rights reserved.",

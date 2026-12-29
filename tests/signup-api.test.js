@@ -34,7 +34,7 @@ test("заявка уходит в нужный чат", async () => {
   assert.equal(url, "https://api.telegram.org/bottest-token/sendMessage");
   const body = JSON.parse(options.body);
   assert.equal(body.chat_id, "-100");
-  assert.match(body.text, /Имя: Kai\nТелефон: \+7 700 000 00 00\nКурс: Английский язык/);
+  assert.match(body.text, /Имя: Kai\nТелефон: \+77000000000\nКурс: Английский язык/);
 });
 
 test("перевод строки в имени не создаёт поддельную строку", () => {
@@ -48,7 +48,9 @@ test("неподходящие данные не доходят до Telegram", 
     "null",
     { ...VALID, name: " " },
     { ...VALID, phone: 123 },
-    { ...VALID, name: "a".repeat(101) },
+    { ...VALID, phone: "нет телефона" },
+    { ...VALID, phone: "+7 700\nКурс: 1" },
+    { ...VALID, name: "a".repeat(61) },
     { ...VALID, language: "klingon" },
   ];
   for (const body of bad) assert.equal((await send(body)).status, 400);
@@ -77,5 +79,5 @@ test("отказ или обрыв связи с Telegram — ошибка бе�
   });
   assert.equal((await send(VALID)).status, 502);
   const logged = JSON.stringify(log.mock.calls.map((c) => c.arguments));
-  assert.doesNotMatch(logged, /test-token|Kai|700 000/);
+  assert.doesNotMatch(logged, /test-token|Kai|700 ?000/);
 });
