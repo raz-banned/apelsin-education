@@ -504,20 +504,28 @@
         <form class="form" id="form" novalidate>
           <label
             ><span data-i18n="form.name"></span>
-            <input type="text" name="name" required />
+            <input type="text" name="name" maxlength="100" required />
           </label>
           <label
             ><span data-i18n="form.phone"></span>
-            <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+            <input
+              type="tel"
+              name="phone"
+              maxlength="30"
+              placeholder="+7 (___) ___-__-__"
+              required
+            />
           </label>
           <label
             ><span data-i18n="form.language"></span>
             <select name="language" id="form-language"></select>
           </label>
+          <!-- Ловушка для ботов: человек поле не видит, заполненную заявку сервер отбросит -->
+          <input type="text" name="extra_note" tabindex="-1" autocomplete="off" hidden />
           <button type="submit" class="btn btn--dark" data-i18n="form.submit">
             Отправить заявку
           </button>
-          <p class="form__message" id="form-message"></p>
+          <p class="form__message" id="form-message" role="status"></p>
         </form>
       </div>
     </section>

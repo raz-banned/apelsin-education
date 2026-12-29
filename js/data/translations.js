@@ -88,6 +88,8 @@ const RU = {
   "form.submit": "Отправить заявку",
   "form.success": "Спасибо! Заявка отправлена, мы скоро свяжемся с вами.",
   "form.error": "Пожалуйста, заполните имя и телефон.",
+  "form.sending": "Отправляем…",
+  "form.sendError": "Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам:",
 
   "footer.rights": "Все права защищены.",
   "footer.contacts": "Контакты",
@@ -183,6 +185,8 @@ const KK = {
   "form.submit": "Өтінім жіберу",
   "form.success": "Рақмет! Өтінім жіберілді, біз жақында хабарласамыз.",
   "form.error": "Атыңыз бен телефоныңызды толтырыңыз.",
+  "form.sending": "Жіберілуде…",
+  "form.sendError": "Өтінім жіберілмеді. Қайталап көріңіз немесе бізге қоңырау шалыңыз:",
 
   "footer.rights": "Барлық құқықтар қорғалған.",
   "footer.contacts": "Байланыс",
@@ -271,6 +275,8 @@ const EN = {
   "form.submit": "Send request",
   "form.success": "Thank you! Your request has been sent, we will contact you soon.",
   "form.error": "Please enter your name and phone number.",
+  "form.sending": "Sending…",
+  "form.sendError": "We couldn't send your request. Please try again or call us:",
   "footer.rights": "All rights reserved.",
   "footer.contacts": "Contacts",
 };
