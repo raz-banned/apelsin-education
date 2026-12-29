@@ -5,7 +5,7 @@
  * писать от имени бота. Токен и чат — в переменных окружения (см. .env.example).
  */
 import { LANGUAGES } from "../js/data/languages.js";
-import { isFormFilled, FIELD_LIMITS } from "../js/lib/validate.js";
+import { isFormFilled, normalizePhone, FIELD_LIMITS } from "../js/lib/validate.js";
 
 const MAX_BODY = 4000; // символов; настоящая заявка намного короче
 const TELEGRAM_TIMEOUT = 8000; // меньше, чем SEND_TIMEOUT в js/sections/signup.js
@@ -26,13 +26,15 @@ const oneLine = (value) => value.replace(/\s+/g, " ").trim();
 export function buildMessage(data) {
   if (!data || typeof data !== "object" || !isFormFilled(data)) return null;
   if (data.name.length > FIELD_LIMITS.name || data.phone.length > FIELD_LIMITS.phone) return null;
+  const phone = normalizePhone(data.phone);
+  if (!phone) return null;
   const language = LANGUAGES.find((l) => l.id === data.language);
   if (!language) return null;
 
   return [
     "Новая заявка на пробный урок",
     `Имя: ${oneLine(data.name)}`,
-    `Телефон: ${oneLine(data.phone)}`,
+    `Телефон: ${phone}`,
     `Курс: ${language.name.ru}`,
   ].join("\n");
 }
